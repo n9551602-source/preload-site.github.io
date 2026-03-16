@@ -1,136 +1,71 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gmail</title>
-
-<link rel="icon" href="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico">
-
+<div class="gmail-wrapper">
 <style>
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; overflow:hidden; }
 
-body{
-    margin:0;
-    background:#f1f3f4;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family: "Google Sans", Roboto, Arial, sans-serif;
-    padding:16px;
+.gmail-wrapper {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f3f4;
 }
 
-.wrapper{
-    text-align:center;
-    width:100%;
-    max-width:320px;
+.gmail-box {
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
 }
 
-.logo{
-    width:120px;
-    max-width:40vw;
+.gmail-logo { width: 100px; max-width: 40%; }
+
+.progress-container {
+    width: 100%;
+    max-width: 240px;
+    height: 3px;
+    background: #dadce0;
+    margin: 20px auto 16px;
+    border-radius: 2px;
+    overflow: hidden;
 }
 
-.progress-container{
-    width:100%;
-    max-width:240px;
-    height:3px;
-    background:#dadce0;
-    margin:20px auto 16px;
-    overflow:hidden;
-    border-radius:2px;
-    transition:opacity 0.5s ease;
+.progress-bar {
+    height: 100%;
+    width: 120px;
+    background: #ea4335;
+    animation: loading 1.6s infinite;
 }
 
-.progress-bar{
-    height:100%;
-    width:120px;
-    background:#ea4335;
-    animation:loading 1.6s infinite;
+@keyframes loading { 0% { transform: translateX(-120px); } 100% { transform: translateX(240px); } }
+
+.text { color: #5f6368; font-size: 18px; transition: opacity 0.4s ease; }
+
+.auth-btn {
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #1a73e8;
+    color: white;
+    cursor: pointer;
+    display: none;
+    opacity: 0;
+    width: 100%;
 }
 
-@keyframes loading{
-    0%{
-        transform:translateX(-120px);
-    }
-    100%{
-        transform:translateX(240px);
-    }
-}
-
-.text{
-    color:#5f6368;
-    font-size:18px;
-    letter-spacing:0.2px;
-    transition:opacity 0.4s ease;
-}
-
-/* Кнопка */
-.auth-btn{
-    margin-top:20px;
-    padding:12px 18px;
-    font-size:14px;
-    border:none;
-    border-radius:6px;
-    background:#1a73e8;
-    color:white;
-    cursor:pointer;
-    display:none;
-    opacity:0;
-    transition:opacity 0.5s ease;
-    width:100%;
-    max-width:240px;
-}
-
-.auth-btn:hover{
-    background:#1669c1;
-}
-
-/* 📱 Адаптация под маленькие экраны */
-@media (max-width:480px){
-
-    .logo{
-        width:90px;
-    }
-
-    .text{
-        font-size:16px;
-    }
-
-    .progress-container{
-        height:2px;
-    }
-
-    .auth-btn{
-        font-size:13px;
-        padding:10px;
-    }
-}
-
-/* 📱 Очень маленькие устройства */
-@media (max-width:320px){
-
-    .text{
-        font-size:14px;
-    }
-
-    .logo{
-        width:70px;
-    }
-}
+.auth-btn:hover { background: #1669c1; }
 
 </style>
-</head>
 
-<body>
+<div class="gmail-box">
 
-<div class="wrapper">
-
-<img class="logo"
-src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg">
+<img class="gmail-logo" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg">
 
 <div class="progress-container" id="progress">
-<div class="progress-bar"></div>
+  <div class="progress-bar"></div>
 </div>
 
 <div class="text" id="statusText">Завантаження...</div>
@@ -141,31 +76,13 @@ src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.s
 
 <script>
 setTimeout(() => {
-    const progress = document.getElementById('progress');
-    const text = document.getElementById('statusText');
-    const btn = document.getElementById('authBtn');
+  const progress = document.getElementById('progress');
+  const text = document.getElementById('statusText');
+  const btn = document.getElementById('authBtn');
 
-    progress.style.opacity = '0';
-
-    setTimeout(() => {
-        progress.style.display = 'none';
-    }, 500);
-
-    text.style.opacity = '0';
-    setTimeout(() => {
-        text.innerText = 'Завантаження завершено';
-        text.style.opacity = '1';
-    }, 400);
-
-    setTimeout(() => {
-        btn.style.display = 'inline-block';
-        setTimeout(() => {
-            btn.style.opacity = '1';
-        }, 50);
-    }, 800);
-
+  if(progress){ progress.style.opacity='0'; setTimeout(()=>progress.style.display='none',500); }
+  if(text){ text.style.opacity='0'; setTimeout(()=>{text.innerText='Завантаження завершено'; text.style.opacity='1';},400);}
+  if(btn){ setTimeout(()=>{btn.style.display='block'; setTimeout(()=>btn.style.opacity='1',50);},800);}
 }, 5000);
 </script>
-
-</body>
-</html>
+</div>
